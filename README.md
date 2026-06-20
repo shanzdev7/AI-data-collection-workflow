@@ -7,6 +7,12 @@ data collection pipeline. It shows how scattered public web signals can be
 turned into traceable records, reviewable CSV outputs, and a local workflow
 dashboard.
 
+At its core, this is a workflow-engine-based data crawling framework demo. The
+system is organized as orchestrated pipeline nodes in a staged state graph:
+each node owns a clear input/output contract, writes an auditable artifact, and
+passes state to the next node. This makes the collection process observable,
+repeatable, and easier to adapt across data domains.
+
 The example domain in this repository is college policy metadata. It is used as
 a concrete sample scenario because it involves common data collection
 challenges: official-source discovery, heterogeneous webpages, candidate link
@@ -74,7 +80,9 @@ source URL, and confidence metadata.
 ## What This Demonstrates
 
 - Configurable workflow execution
+- Workflow engine and orchestration concepts
 - LangGraph-based staged workflow architecture
+- State graph design with explicit pipeline nodes
 - CSV data contracts between pipeline stages
 - Evidence-first processing with review status fields
 - Candidate quality filtering and deduplication
@@ -153,4 +161,3 @@ collection workflows, feel free to reach out:
 
 - Email: contact@jadebeyond.com
 - Website: https://jadebeyond.com
-

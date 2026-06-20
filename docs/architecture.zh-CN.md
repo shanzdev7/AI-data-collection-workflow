@@ -4,6 +4,8 @@
 
 这个 demo 把可配置的公开网络数据采集 workflow 建模为一个分阶段、可审计的 pipeline。高校政策年份元数据只是其中的示例数据域。每个阶段读取 CSV 输入，执行一个小而确定的转换，然后把 CSV 输出交给下一阶段。
 
+公开 demo 可以理解为一个轻量 workflow engine：它定义 pipeline nodes，通过编排规则组织执行顺序，记录基于文件的状态流转，并通过本地 dashboard 暴露运行状态。
+
 该 workflow 架构基于 LangGraph 的分阶段状态图模型建立，用于组织数据发现、任务路由、证据处理和人工审核节点。公开仓库则刻意使用一个标准库实现的轻量 runner，方便用户直接阅读和运行，不需要安装额外 workflow 依赖。
 
 ## 分层
@@ -14,6 +16,18 @@
 
 Workflow 运行层
   step_runner.py
+
+Workflow Dashboard
+  dashboard_demo.py
+
+Pipeline Nodes
+  generate_search_tasks
+  mock_search_candidates
+  filter_candidates
+  build_evidence
+  make_extraction_tasks
+  mock_extract_policies
+  make_final_view
 
 领域规则层
   quality_rules.py

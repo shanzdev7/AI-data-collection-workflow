@@ -7,6 +7,10 @@ auditable pipeline. College policy metadata is used as the example domain.
 Each stage reads CSV input, applies a small deterministic transformation, and
 writes CSV output for the next stage.
 
+The public demo can be read as a lightweight workflow engine: it defines a set
+of pipeline nodes, orders them through orchestration rules, records file-based
+state transitions, and exposes the run state through a local dashboard.
+
 The workflow architecture is based on a LangGraph staged state-graph model for
 data discovery, routing, evidence processing, and review gates. This public
 repository intentionally uses a small standard-library runner so the demo
@@ -20,6 +24,18 @@ Configuration
 
 Workflow Runtime
   step_runner.py
+
+Workflow Dashboard
+  dashboard_demo.py
+
+Pipeline Nodes
+  generate_search_tasks
+  mock_search_candidates
+  filter_candidates
+  build_evidence
+  make_extraction_tasks
+  mock_extract_policies
+  make_final_view
 
 Domain Rules
   quality_rules.py

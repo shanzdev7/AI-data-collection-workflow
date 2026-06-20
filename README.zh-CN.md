@@ -4,6 +4,8 @@
 
 AI 数据采集工作流是一个可公开展示的、配置驱动的 evidence-first 数据采集 pipeline demo。它展示如何把分散在公开网页中的信号，转化为可追溯的数据记录、可审核的 CSV 输出，以及可交互操作的本地 workflow dashboard。
 
+从架构上看，这是一个基于 workflow engine 思路的数据抓取框架展示。系统被组织成一个可编排的 staged state graph：每个 pipeline node 都有明确的输入/输出契约，生成可审计的中间产物，并把状态传递给下一个节点。这种设计让数据采集过程更可观察、可复现，也更容易迁移到不同数据领域。
+
 本仓库使用“高校政策年份元数据”作为示例场景。这个场景适合用来展示数据采集工作流中的典型问题：官方来源发现、异构网页处理、候选链接过滤、证据记录、审核字段、年份/时间线元数据提取等。但这套 workflow 模式本身并不限于高校政策，也可以迁移到其他公开网络数据、机构知识库、政策情报、市场研究数据或企业内部数据运营场景。
 
 这个仓库刻意定位为“数据采集工作流搭建能力”的公开 demo，而不是某个垂直行业生产数据产品。它不包含私有数据集、生产 provider 适配、私有 prompt、完整解析规则、客户数据，也不包含任何公司特定业务资产。
@@ -56,7 +58,9 @@ python scripts/run_demo.py --config configs/workflow_demo.json --overwrite
 ## 展示能力
 
 - 配置驱动的 workflow 执行
+- workflow engine 与 workflow orchestration 思路
 - 基于 LangGraph 的分阶段 workflow 架构
+- state graph 设计和明确的 pipeline node
 - 阶段之间稳定的 CSV 数据契约
 - evidence-first 的处理方式和人工审核字段
 - 候选质量过滤与去重
@@ -131,4 +135,3 @@ github_demo/
 
 - Email: contact@jadebeyond.com
 - Website: https://jadebeyond.com
-
