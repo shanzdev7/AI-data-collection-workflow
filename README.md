@@ -2,9 +2,22 @@
 
 [中文](README.zh-CN.md) | English
 
-A public-safe demo of a college policy collection workflow. It shows how policy
-signals move from target schools to search tasks, candidate links, reviewed
-evidence, policy-year metadata, and a final CSV view.
+College Policy Workflow is an AI-assisted data workflow for collecting,
+verifying, and organizing large-scale college advancement policy information
+from official university sources. It is designed to turn scattered policy
+signals across school websites, department pages, notices, and attachments into
+traceable evidence records and reviewable data views.
+
+The long-term goal is to provide students, advisors, education companies, and
+research institutions with a reliable policy data source for graduate
+recommendation, summer programs, evaluation rules, major transfer, and other
+college advancement pathways. Instead of relying on manually copied fragments or
+unverified summaries, the workflow keeps every record tied to source URLs,
+evidence text, review fields, and reproducible processing steps.
+
+This repository is a public demo of that workflow. It shows how policy signals
+move from target schools to search tasks, candidate links, reviewed evidence,
+policy-year metadata, and a final CSV view.
 
 The demo runs locally with standard Python. It uses mock search and mock
 year-metadata extraction, so reviewers can reproduce the workflow without API
