@@ -19,7 +19,7 @@ easy review.
 The image below is a sanitized dashboard-style screenshot based on the public
 demo run.
 
-![Sanitized workflow dashboard preview](assets/dashboard-preview.svg)
+![Interactive workflow dashboard preview](assets/dashboard-preview.png)
 
 ## Reproducible Demo Results
 
@@ -98,7 +98,7 @@ policy data.
 ```text
 github_demo/
   assets/
-    dashboard-preview.svg
+    dashboard-preview.png
   configs/
     workflow_demo.json
   docs/

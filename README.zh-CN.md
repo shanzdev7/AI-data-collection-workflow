@@ -12,7 +12,7 @@ demo 可以用标准 Python 本地运行。它使用 mock 搜索和 mock 年份�
 
 下图是基于公开 demo 运行结果制作的脱敏 dashboard 截图式预览。
 
-![脱敏 workflow dashboard 预览](assets/dashboard-preview.svg)
+![交互式 workflow dashboard 预览](assets/dashboard-preview.png)
 
 ## 可复现运行结果
 
@@ -86,7 +86,7 @@ examples/real_output/
 ```text
 github_demo/
   assets/
-    dashboard-preview.svg
+    dashboard-preview.png
   configs/
     workflow_demo.json
   docs/
