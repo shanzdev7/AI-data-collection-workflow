@@ -23,10 +23,16 @@ The demo runs locally with standard Python. It uses mock search and mock
 year-metadata extraction, so reviewers can reproduce the workflow without API
 keys, network access, private prompts, or production data.
 
+<<<<<<< HEAD
 The workflow architecture is built around a LangGraph-based staged state-graph
 model for policy discovery, routing, evidence processing, and review gates.
 This public demo keeps the runnable implementation dependency-free for easy
 review while preserving the same staged workflow structure.
+=======
+The private production workflow uses **LangGraph**-style staged **orchestration** for
+early discovery steps. This public version keeps the runner dependency-free for
+easy review.
+>>>>>>> 578e9bd38bb1c522267e71c6f7cf9258a8a07e66
 
 ## Dashboard Preview
 
