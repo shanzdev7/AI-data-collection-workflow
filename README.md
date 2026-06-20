@@ -23,7 +23,7 @@ The demo runs locally with standard Python. It uses mock search and mock
 year-metadata extraction, so reviewers can reproduce the workflow without API
 keys, network access, private prompts, or production data.
 
-The private production workflow uses LangGraph-style staged orchestration for
+The private production workflow uses **LangGraph**-style staged **orchestration** for
 early discovery steps. This public version keeps the runner dependency-free for
 easy review.
 
