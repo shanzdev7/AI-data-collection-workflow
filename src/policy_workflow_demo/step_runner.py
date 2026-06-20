@@ -30,6 +30,15 @@ class StepRunner:
         self.output_dir = self._resolve(self.config["output_dir"])
         self.min_year = int(self.config.get("min_year", 0))
         self.summary: list[dict[str, object]] = []
+        self.dispatch = {
+            "generate_search_tasks": self.generate_search_tasks,
+            "mock_search_candidates": self.mock_search_candidates,
+            "filter_candidates": self.filter_candidates,
+            "build_evidence": self.build_evidence,
+            "make_extraction_tasks": self.make_extraction_tasks,
+            "mock_extract_policies": self.mock_extract_policies,
+            "make_final_view": self.make_final_view,
+        }
 
     def _resolve(self, value: str) -> Path:
         path = Path(value)
@@ -40,28 +49,25 @@ class StepRunner:
 
     def run(self) -> None:
         self.output_dir.mkdir(parents=True, exist_ok=True)
-        dispatch = {
-            "generate_search_tasks": self.generate_search_tasks,
-            "mock_search_candidates": self.mock_search_candidates,
-            "filter_candidates": self.filter_candidates,
-            "build_evidence": self.build_evidence,
-            "make_extraction_tasks": self.make_extraction_tasks,
-            "mock_extract_policies": self.mock_extract_policies,
-            "make_final_view": self.make_final_view,
-        }
         for step_id in self.config["steps"]:
-            started = datetime.utcnow().isoformat(timespec="seconds") + "Z"
-            output_file, rows = dispatch[step_id]()
-            self.summary.append(
-                {
-                    "step_id": step_id,
-                    "started_at": started,
-                    "output_file": str(output_file.relative_to(self.root)),
-                    "output_rows": rows,
-                    "status": "ok",
-                }
-            )
+            self.run_step(step_id)
         self.write_summary()
+
+    def run_step(self, step_id: str) -> dict[str, object]:
+        self.output_dir.mkdir(parents=True, exist_ok=True)
+        if step_id not in self.dispatch:
+            raise KeyError(f"Unknown step: {step_id}")
+        started = datetime.utcnow().isoformat(timespec="seconds") + "Z"
+        output_file, rows = self.dispatch[step_id]()
+        summary = {
+            "step_id": step_id,
+            "started_at": started,
+            "output_file": str(output_file.relative_to(self.root)),
+            "output_rows": rows,
+            "status": "ok",
+        }
+        self.summary.append(summary)
+        return summary
 
     def generate_search_tasks(self) -> tuple[Path, int]:
         schools = read_csv_rows(self.input_dir / "schools.csv")

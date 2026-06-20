@@ -2,57 +2,78 @@
 
 [中文](README.zh-CN.md) | English
 
-This is a small, public-safe demonstration of a college policy collection workflow.
-It is designed to show the architecture and data contracts without exposing
-production data, private prompts, search providers, or operational rules.
+A public-safe demo of a college policy collection workflow. It shows how policy
+signals move from target schools to search tasks, candidate links, reviewed
+evidence, policy-year metadata, and a final CSV view.
 
-The demo uses mock search and mock year-metadata extraction so it can run
-locally without API keys.
+The demo runs locally with standard Python. It uses mock search and mock
+year-metadata extraction, so reviewers can reproduce the workflow without API
+keys, network access, private prompts, or production data.
 
 The private production workflow uses LangGraph-style staged orchestration for
-early discovery steps. This public demo keeps the runtime dependency-free so
-that reviewers can clone it and run the workflow immediately with standard
-Python.
+early discovery steps. This public version keeps the runner dependency-free for
+easy review.
 
-It also includes an optional real-CSV mode for private local evaluation. That
-mode reads an existing `base7` or `base8` CSV from a private workflow and runs a
-small local year/timeline metadata extractor over real policy text. Real input
-and output files should not be committed to a public repository.
+## Dashboard Preview
 
-## What It Demonstrates
+The image below is a sanitized dashboard-style screenshot based on the public
+demo run.
 
-- Configuration-driven workflow execution
-- LangGraph-inspired staged orchestration model
-- CSV-based data contracts between pipeline stages
-- Evidence-first processing with review status fields
-- Lightweight quality filtering and deduplication
-- Mock policy-year metadata extraction into a final policy view
+![Sanitized workflow dashboard preview](assets/dashboard-preview.svg)
 
-## What Is Not Included
+## Reproducible Demo Results
 
-- Real university or institutional data
-- Real search provider integrations
-- Production filtering heuristics
-- Private LLM prompts
-- Attachments, logs, raw HTML, or generated production batches
+Run the interactive dashboard:
 
-## Quick Start
+```bash
+python scripts/dashboard_demo.py
+```
 
-Run from this directory:
+Then open:
+
+```text
+http://127.0.0.1:8765
+```
+
+You can run individual workflow steps, run the full workflow, refresh status,
+and preview generated CSV files in the browser.
+
+Or run the command-line workflow directly:
 
 ```bash
 python scripts/run_demo.py --config configs/workflow_demo.json --overwrite
 ```
 
-Outputs will be written to:
+Expected outputs:
 
-```text
-examples/output/
-```
+| Stage | Output | Rows |
+|---|---:|---:|
+| Input targets | `examples/input/schools.csv` | 3 |
+| Search task generation | `examples/output/search_tasks.csv` | 15 |
+| Mock search | `examples/output/link_candidates.csv` | 45 |
+| Candidate filtering | `examples/output/link_candidates_clean.csv` | 45 |
+| Evidence building | `examples/output/evidence.csv` | 9 |
+| Metadata tasks | `examples/output/extraction_tasks.csv` | 9 |
+| Policy metadata extraction | `examples/output/policy_extractions.csv` | 9 |
+| Final view | `examples/output/final_policy_view.csv` | 9 |
+
+The final view contains policy title, category, topic, detected policy year,
+source URL, and confidence metadata.
+
+## What This Demonstrates
+
+- Configuration-driven workflow execution
+- LangGraph-inspired staged orchestration model
+- CSV-based data contracts between pipeline stages
+- Evidence-first processing with review status fields
+- Candidate quality filtering and deduplication
+- Policy-year and timeline metadata extraction
+- A small, reproducible final view suitable for review or downstream import
 
 ## Optional Real CSV Mode
 
-If you have private workflow output locally, run:
+If you have private workflow output locally, you can run the same public
+metadata extractor against a real `base7` or `base8` CSV:
 
 ```bash
 python scripts/run_real_csv_demo.py \
@@ -68,54 +89,46 @@ This writes local-only outputs to:
 examples/real_output/
 ```
 
-The real-CSV mode supports CSVs that look like `base8` extraction task files or
-`base7` verified evidence files. It is intentionally local and deterministic:
-no search API, no LLM API, and no network access.
-
-Do not publish `examples/real_output/` if it contains real policy data.
+The real-CSV mode is deterministic and local: no search API, no LLM API, and no
+network access. Do not publish `examples/real_output/` if it contains real
+policy data.
 
 ## Project Layout
 
 ```text
 github_demo/
+  assets/
+    dashboard-preview.svg
   configs/
     workflow_demo.json
   docs/
     architecture.md
+    architecture.zh-CN.md
     data_contract.md
+    data_contract.zh-CN.md
   examples/
     input/
       schools.csv
     output/
       .gitkeep
   scripts/
+    dashboard_demo.py
     run_demo.py
+    run_real_csv_demo.py
   src/
     policy_workflow_demo/
       csv_io.py
       mock_services.py
       quality_rules.py
+      real_extractor.py
       schema.py
       step_runner.py
-      real_extractor.py
 ```
 
-## Workflow
+## What Is Not Included
 
-```text
-schools.csv
-  -> search_tasks.csv
-  -> link_candidates.csv
-  -> link_candidates_clean.csv
-  -> evidence.csv
-  -> extraction_tasks.csv
-  -> policy_extractions.csv
-  -> final_policy_view.csv
-```
-
-## Public Positioning
-
-Use this repository as a technical proof of concept. It shows that the system
-is built around traceable workflow stages and stable data contracts, while the
-production datasets, provider adapters, full extraction rules, and downstream
-enrichment remain private.
+- Real university or institutional data
+- Real search provider integrations
+- Production filtering heuristics
+- Private LLM prompts
+- Raw HTML, attachments, logs, or generated production batches

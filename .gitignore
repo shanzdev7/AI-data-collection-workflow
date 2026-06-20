@@ -2,6 +2,7 @@ examples/output/*.csv
 examples/output/*.json
 examples/output/*.log
 examples/real_output*/
+dashboard*.log
 __pycache__/
 *.pyc
 .venv/
