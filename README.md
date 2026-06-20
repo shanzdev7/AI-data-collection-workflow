@@ -157,7 +157,7 @@ github_demo/
 
 ## Contact
 
-For collaboration, data partnership, or education technology use cases:
+If you are interested in public web data, institutional knowledge bases, policy intelligence, education data products, or building custom data collection workflows, feel free to reach out:
 
 - Email: contact@jadebeyond.com
 - Website: https://jadebeyond.com
