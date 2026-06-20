@@ -1,45 +1,36 @@
-# College Policy Workflow
+# AI Data Collection Workflow
 
 [中文](README.zh-CN.md) | English
 
-College Policy Workflow is an AI-assisted data workflow for collecting,
-verifying, and organizing large-scale college advancement policy information
-from official university sources. It is designed to turn scattered policy
-signals across school websites, department pages, notices, and attachments into
-traceable evidence records and reviewable data views.
+AI Data Collection Workflow is a public demo of a configurable, evidence-first
+data collection pipeline. It shows how scattered public web signals can be
+turned into traceable records, reviewable CSV outputs, and a local workflow
+dashboard.
 
-The long-term goal is to provide students, advisors, education companies, and
-research institutions with a reliable policy data source for graduate
-recommendation, summer programs, evaluation rules, major transfer, and other
-college advancement pathways. Instead of relying on manually copied fragments or
-unverified summaries, the workflow keeps every record tied to source URLs,
-evidence text, review fields, and reproducible processing steps.
+The example domain in this repository is college policy metadata. It is used as
+a concrete sample scenario because it involves common data collection
+challenges: official-source discovery, heterogeneous webpages, candidate link
+filtering, evidence tracking, review fields, and policy-year metadata. The
+workflow pattern itself is domain-independent and can be adapted to other public
+web data, institutional knowledge bases, policy intelligence, market research,
+or internal data operations.
 
-This repository is a public demo of that workflow. It shows how policy signals
-move from target schools to search tasks, candidate links, reviewed evidence,
-policy-year metadata, and a final CSV view.
+This repository is intentionally scoped as a demo of workflow construction
+rather than a production vertical data product. It does not include private
+datasets, production provider integrations, proprietary prompts, full parsing
+rules, customer data, or any company-specific business assets.
 
-The demo runs locally with standard Python. It uses mock search and mock
-year-metadata extraction, so reviewers can reproduce the workflow without API
-keys, network access, private prompts, or production data.
-
-The workflow architecture is built around a LangGraph-based staged state-graph
-model for policy discovery, routing, evidence processing, and review gates.
-This public demo keeps the runnable implementation dependency-free for easy
-
-review while preserving the same staged workflow structure.
-
-The private production workflow uses **LangGraph**-style staged **orchestration** for
-early discovery steps. This public version keeps the runner dependency-free for
-easy review.
-
+The architecture is built around a LangGraph-based staged state-graph model for
+data discovery, routing, evidence processing, and review gates. This public demo
+keeps the runnable implementation dependency-free for easy review while
+preserving the same staged workflow structure.
 
 ## Dashboard Preview
 
-The image below is a sanitized dashboard-style screenshot based on the public
-demo run.
+The dashboard provides an interactive view of workflow status, input/output
+files, row counts, step execution, logs, and CSV previews.
 
-![Interactive workflow dashboard preview](assets/dashboard-preview.png)
+![Interactive workflow dashboard preview](assets/dashboard-preview-eng.png)
 
 ## Reproducible Demo Results
 
@@ -74,20 +65,21 @@ Expected outputs:
 | Candidate filtering | `examples/output/link_candidates_clean.csv` | 45 |
 | Evidence building | `examples/output/evidence.csv` | 9 |
 | Metadata tasks | `examples/output/extraction_tasks.csv` | 9 |
-| Policy metadata extraction | `examples/output/policy_extractions.csv` | 9 |
+| Metadata extraction | `examples/output/policy_extractions.csv` | 9 |
 | Final view | `examples/output/final_policy_view.csv` | 9 |
 
-The final view contains policy title, category, topic, detected policy year,
+The final view contains record title, category, topic, detected year metadata,
 source URL, and confidence metadata.
 
 ## What This Demonstrates
 
-- Configuration-driven workflow execution
+- Configurable workflow execution
 - LangGraph-based staged workflow architecture
-- CSV-based data contracts between pipeline stages
+- CSV data contracts between pipeline stages
 - Evidence-first processing with review status fields
 - Candidate quality filtering and deduplication
-- Policy-year and timeline metadata extraction
+- Year and timeline metadata extraction
+- Interactive local dashboard for step execution and CSV preview
 - A small, reproducible final view suitable for review or downstream import
 
 ## Optional Real CSV Mode
@@ -110,15 +102,14 @@ examples/real_output/
 ```
 
 The real-CSV mode is deterministic and local: no search API, no LLM API, and no
-network access. Do not publish `examples/real_output/` if it contains real
-policy data.
+network access. Do not publish `examples/real_output/` if it contains real data.
 
 ## Project Layout
 
 ```text
 github_demo/
   assets/
-    dashboard-preview.png
+    dashboard-preview-eng.png
   configs/
     workflow_demo.json
   docs/
@@ -147,17 +138,19 @@ github_demo/
 
 ## What Is Not Included
 
-- Real university or institutional data
+- Real institutional, customer, user, or company data
 - Real search provider integrations
 - Production filtering heuristics
 - Private LLM prompts
 - Raw HTML, attachments, logs, or generated production batches
-
-
+- Company-specific workflows or business assets
 
 ## Contact
 
-If you are interested in building custom data collection workflows, feel free to reach out:
+If you are interested in public web data, institutional knowledge bases,
+policy intelligence, market research datasets, or building custom data
+collection workflows, feel free to reach out:
 
 - Email: contact@jadebeyond.com
 - Website: https://jadebeyond.com
+

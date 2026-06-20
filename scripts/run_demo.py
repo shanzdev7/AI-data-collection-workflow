@@ -13,7 +13,7 @@ from policy_workflow_demo.step_runner import StepRunner
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the public-safe policy workflow demo.")
+    parser = argparse.ArgumentParser(description="Run the public-safe data collection workflow demo.")
     parser.add_argument(
         "--config",
         default="configs/workflow_demo.json",

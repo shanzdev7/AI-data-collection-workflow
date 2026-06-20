@@ -2,7 +2,9 @@
 
 [中文](data_contract.zh-CN.md) | English
 
-This document summarizes the public demo CSV contracts.
+This document summarizes the public demo CSV contracts. The sample files use
+college policy metadata as an example domain, but the contract pattern is
+intended for general data collection workflows.
 
 ## schools.csv
 
@@ -19,7 +21,7 @@ official_domain
 
 ## search_tasks.csv
 
-Generated policy search tasks.
+Generated search tasks for the example data domain.
 
 Key fields:
 
@@ -66,7 +68,7 @@ ready_to_promote
 
 ## evidence.csv
 
-Policy evidence derived from candidate links.
+Evidence records derived from candidate links.
 
 Key fields:
 
@@ -83,7 +85,7 @@ parse_status
 
 ## extraction_tasks.csv
 
-Tasks used for policy-year and timeline metadata extraction.
+Tasks used for year and timeline metadata extraction.
 
 Key fields:
 
@@ -99,7 +101,7 @@ text_excerpt
 
 ## policy_extractions.csv
 
-Policy metadata extraction results.
+Metadata extraction results.
 
 Key fields:
 
@@ -122,8 +124,8 @@ extraction_result_json
 ## final_policy_view.csv
 
 A compact view suitable for demos, review, or import. In this public demo it
-emphasizes policy title, source URL, and detected year metadata rather than
-full policy-rule structuring.
+emphasizes record title, source URL, and detected year metadata rather than
+full domain-specific structuring.
 
 Key fields:
 

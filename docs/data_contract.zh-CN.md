@@ -2,7 +2,7 @@
 
 [English](data_contract.md) | 中文
 
-本文档概述公开 demo 中的 CSV 数据契约。
+本文档概述公开 demo 中的 CSV 数据契约。示例文件使用“高校政策年份元数据”作为示例数据域，但这里展示的数据契约模式面向通用数据采集 workflow。
 
 ## schools.csv
 
@@ -19,7 +19,7 @@ official_domain
 
 ## search_tasks.csv
 
-生成的政策搜索任务。
+为示例数据域生成的搜索任务。
 
 关键字段：
 
@@ -66,7 +66,7 @@ ready_to_promote
 
 ## evidence.csv
 
-从候选链接生成的政策证据。
+从候选链接生成的证据记录。
 
 关键字段：
 
@@ -83,7 +83,7 @@ parse_status
 
 ## extraction_tasks.csv
 
-用于政策年份和时间线元数据提取的任务表。
+用于年份和时间线元数据提取的任务表。
 
 关键字段：
 
@@ -99,7 +99,7 @@ text_excerpt
 
 ## policy_extractions.csv
 
-政策元数据提取结果。
+元数据提取结果。
 
 关键字段：
 
@@ -121,7 +121,7 @@ extraction_result_json
 
 ## final_policy_view.csv
 
-适合展示、审核或导入的紧凑视图。公开 demo 侧重政策标题、来源链接和年份元数据，不强调完整政策条款结构化。
+适合展示、审核或导入的紧凑视图。公开 demo 侧重记录标题、来源链接和年份元数据，不强调完整领域规则结构化。
 
 关键字段：
 

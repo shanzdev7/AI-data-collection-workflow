@@ -1,5 +1,5 @@
 {
-  "project_name": "college-policy-workflow",
+  "project_name": "ai-data-collection-workflow",
   "input_dir": "examples/input",
   "output_dir": "examples/output",
   "min_year": 2024,

@@ -194,7 +194,7 @@ def build_state(state: DashboardState) -> dict[str, object]:
     )
     return {
         "root": str(DEMO_ROOT),
-        "project_name": config.get("project_name", "college-policy-workflow"),
+        "project_name": config.get("project_name", "ai-data-collection-workflow"),
         "steps": steps,
         "review_files": review_files,
         "last_log": state.last_log,
@@ -248,7 +248,7 @@ def render_html() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>College Policy Workflow Dashboard</title>
+  <title>AI Data Collection Workflow Dashboard</title>
   <style>
     :root { color-scheme: light; --border:#d7e0ea; --text:#0f172a; --muted:#667085; --soft:#f6f8fb; --blue:#145fd7; --green:#17865c; --red:#d92d20; }
     * { box-sizing: border-box; }
@@ -291,7 +291,7 @@ def render_html() -> str:
 </head>
 <body>
   <header>
-    <h1>College Policy Workflow Dashboard</h1>
+    <h1>AI Data Collection Workflow Dashboard</h1>
     <div><span id="root" class="muted"></span> <button onclick="refresh()">Refresh</button> <button class="primary" onclick="runAll()">Run All</button></div>
   </header>
   <main class="app">
@@ -300,7 +300,7 @@ def render_html() -> str:
       <div class="field"><label>Project</label><input id="project" readonly></div>
       <div class="field"><label>Input</label><input value="examples/input/schools.csv" readonly></div>
       <div class="field"><label>Output</label><input value="examples/output" readonly></div>
-      <div class="field"><label>Mode</label><input value="mock search + policy-year metadata" readonly></div>
+      <div class="field"><label>Example domain</label><input value="college policy metadata" readonly></div>
       <p class="muted">This dashboard is part of the public demo. It runs locally and does not call search APIs, LLM APIs, or external services.</p>
     </section>
     <section class="grid">
