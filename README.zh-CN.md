@@ -124,3 +124,11 @@ github_demo/
 - 生产级过滤策略
 - 私有 LLM prompt
 - 原始 HTML、附件、日志或生产批次数据
+
+## 合作联系
+
+如果你对高校政策数据、升学政策知识库、教育科技数据合作或定制采集感兴趣，可以通过以下方式联系：
+
+- Email: contact@jadebeyond.com
+- Website: https://jadebeyond.com
+

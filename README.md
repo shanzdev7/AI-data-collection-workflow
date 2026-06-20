@@ -146,3 +146,12 @@ github_demo/
 - Production filtering heuristics
 - Private LLM prompts
 - Raw HTML, attachments, logs, or generated production batches
+
+
+
+## Contact
+
+For collaboration, data partnership, or education technology use cases:
+
+- Email: contact@jadebeyond.com
+- Website: https://jadebeyond.com
