@@ -23,9 +23,10 @@ The demo runs locally with standard Python. It uses mock search and mock
 year-metadata extraction, so reviewers can reproduce the workflow without API
 keys, network access, private prompts, or production data.
 
-The private production workflow uses LangGraph-style staged orchestration for
-early discovery steps. This public version keeps the runner dependency-free for
-easy review.
+The workflow architecture is built around a LangGraph-based staged state-graph
+model for policy discovery, routing, evidence processing, and review gates.
+This public demo keeps the runnable implementation dependency-free for easy
+review while preserving the same staged workflow structure.
 
 ## Dashboard Preview
 
@@ -76,7 +77,7 @@ source URL, and confidence metadata.
 ## What This Demonstrates
 
 - Configuration-driven workflow execution
-- LangGraph-inspired staged orchestration model
+- LangGraph-based staged workflow architecture
 - CSV-based data contracts between pipeline stages
 - Evidence-first processing with review status fields
 - Candidate quality filtering and deduplication

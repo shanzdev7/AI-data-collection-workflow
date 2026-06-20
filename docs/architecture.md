@@ -6,10 +6,10 @@ This demo models a college policy collection system as a staged, auditable workf
 Each stage reads CSV input, applies a small deterministic transformation, and
 writes CSV output for the next stage.
 
-The private production workflow uses LangGraph-style orchestration for early
-discovery and routing steps. This public repository intentionally uses a small
-standard-library runner so the demo remains easy to inspect and run without
-installing workflow dependencies.
+The workflow architecture is based on a LangGraph staged state-graph model for
+policy discovery, routing, evidence processing, and review gates. This public
+repository intentionally uses a small standard-library runner so the demo
+remains easy to inspect and run without installing workflow dependencies.
 
 ## Layers
 

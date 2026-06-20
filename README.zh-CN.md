@@ -10,7 +10,7 @@
 
 demo 可以用标准 Python 本地运行。它使用 mock 搜索和 mock 年份元数据提取，因此评审者不需要 API key、不需要联网，也不需要接触私有 prompt 或生产数据。
 
-生产私有版本在早期发现与路由阶段使用了 LangGraph 风格的分阶段编排；公开版本为了方便阅读和复现，保留为零依赖的轻量 runner。
+该 workflow 架构基于 LangGraph 的分阶段状态图模型建立，用于组织政策发现、任务路由、证据处理和人工审核节点。公开 demo 为了方便阅读和复现，保留为零依赖的轻量 runner，但整体仍保持同样的分阶段 workflow 结构。
 
 ## Dashboard 预览
 
@@ -58,7 +58,7 @@ python scripts/run_demo.py --config configs/workflow_demo.json --overwrite
 ## 展示能力
 
 - 配置驱动的 workflow 执行
-- LangGraph 启发式的分阶段编排模型
+- 基于 LangGraph 的分阶段 workflow 架构
 - 阶段之间稳定的 CSV 数据契约
 - evidence-first 的处理方式和人工审核字段
 - 候选质量过滤与去重
