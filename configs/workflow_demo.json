@@ -1,0 +1,43 @@
+{
+  "project_name": "college-policy-workflow",
+  "input_dir": "examples/input",
+  "output_dir": "examples/output",
+  "min_year": 2024,
+  "topics": [
+    {
+      "topic_id": "advancement_rules",
+      "category": "A",
+      "label": "Advancement and recommendation rules",
+      "query_templates": [
+        "{school_name} recommendation rules",
+        "{school_name} summer program policy"
+      ]
+    },
+    {
+      "topic_id": "evaluation_bonus",
+      "category": "B",
+      "label": "Evaluation and bonus-point rules",
+      "query_templates": [
+        "{school_name} evaluation bonus policy",
+        "{school_name} journal recognition rules"
+      ]
+    },
+    {
+      "topic_id": "major_transfer",
+      "category": "C",
+      "label": "Major transfer policy",
+      "query_templates": [
+        "{school_name} major transfer policy"
+      ]
+    }
+  ],
+  "steps": [
+    "generate_search_tasks",
+    "mock_search_candidates",
+    "filter_candidates",
+    "build_evidence",
+    "make_extraction_tasks",
+    "mock_extract_policies",
+    "make_final_view"
+  ]
+}

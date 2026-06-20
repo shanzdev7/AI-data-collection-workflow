@@ -1,0 +1,56 @@
+# Architecture
+
+[中文](architecture.zh-CN.md) | English
+
+This demo models a college policy collection system as a staged, auditable workflow.
+Each stage reads CSV input, applies a small deterministic transformation, and
+writes CSV output for the next stage.
+
+The private production workflow uses LangGraph-style orchestration for early
+discovery and routing steps. This public repository intentionally uses a small
+standard-library runner so the demo remains easy to inspect and run without
+installing workflow dependencies.
+
+## Layers
+
+```text
+Configuration
+  workflow_demo.json
+
+Workflow Runtime
+  step_runner.py
+
+Domain Rules
+  quality_rules.py
+  schema.py
+
+Mock External Services
+  mock_services.py
+
+Storage Boundary
+  CSV files under examples/input and examples/output
+```
+
+## Why CSV
+
+CSV is intentionally used as the public demo boundary because it makes each
+stage easy to inspect, review, and replace. In a production deployment these
+contracts can be backed by a database, object storage, or a task queue.
+
+## Human-in-the-Loop Design
+
+The demo includes review-oriented fields such as `review_status` and
+`ready_to_promote`. In production, these fields allow automated steps to stop
+before trusted data is promoted into verified datasets.
+
+## Private Production Extensions
+
+The private system can extend this demo with:
+
+- Real web search providers
+- Webpage and attachment parsing
+- LLM-assisted metadata extraction or downstream enrichment
+- Cross-source deduplication
+- Review dashboards
+- Database import jobs
+- Policy monitoring sources

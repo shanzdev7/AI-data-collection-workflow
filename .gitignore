@@ -1,0 +1,8 @@
+examples/output/*.csv
+examples/output/*.json
+examples/output/*.log
+examples/real_output*/
+__pycache__/
+*.pyc
+.venv/
+.env
